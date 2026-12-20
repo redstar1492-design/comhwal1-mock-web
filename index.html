@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>컴활1급 필기 모의고사 v0.1.0</title>
+<style>
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--ink:#1f2933;--mut:#616e7c;--line:#d9dee4;--bg:#f5f7fa;--pri:#2457c5;--ok:#1e8a4c;--ng:#c62f2f;--okbg:#e6f5ec;--ngbg:#fdeaea}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:center;gap:var(--s1);padding:var(--s2)}
+#nav button{border:0;background:none;padding:var(--s2) var(--s3);border-radius:8px;font:inherit;color:var(--mut);cursor:pointer;height:40px}
+#nav button.on{background:#e8eefb;color:var(--pri);font-weight:700}
+#app{max-width:640px;margin:0 auto;padding:var(--s4) var(--s4) 96px}
+h1{font-size:20px;margin:var(--s2) 0 var(--s1)}
+.desc{color:var(--mut);font-size:14px;margin:0 0 var(--s4);max-width:100%}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:var(--s4);margin-bottom:var(--s3)}
+.lbl{font-size:14px;color:var(--mut);margin:var(--s3) 0 var(--s1)}
+.seg{display:flex;gap:var(--s2);flex-wrap:wrap}
+.seg button,.sel{border:2px solid var(--line);background:#fff;border-radius:8px;padding:0 var(--s3);height:40px;font:inherit;cursor:pointer;color:var(--ink)}
+.seg button.on{border-color:var(--pri);background:#e8eefb;color:var(--pri);font-weight:700}
+.sel{width:100%}
+.pri{display:block;width:100%;height:52px;border:0;border-radius:12px;background:var(--pri);color:#fff;font:inherit;font-weight:700;font-size:17px;cursor:pointer;margin-top:var(--s4)}
+.pri:disabled{background:#aab4c5;cursor:default}
+.link{display:block;margin:var(--s3) auto 0;border:0;background:none;color:var(--pri);font:inherit;cursor:pointer;height:40px;padding:0 var(--s3)}
+.link:disabled{color:#9aa5b1;cursor:default}
+.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:var(--s4);margin-bottom:var(--s3)}
+.qh{font-size:13px;color:var(--mut);display:flex;gap:var(--s2);flex-wrap:wrap;align-items:center;margin-bottom:var(--s2)}
+.qt{margin:0 0 var(--s3);font-weight:600;white-space:pre-wrap}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:8px;padding:var(--s2) var(--s3);margin-bottom:var(--s2);font:inherit;cursor:pointer;color:var(--ink);min-height:44px}
+.opt.sel1{border-color:var(--pri);background:#e8eefb}
+.opt.right{border-color:var(--ok);background:var(--okbg);cursor:default}
+.opt.wrong{border-color:var(--ng);background:var(--ngbg);cursor:default}
+.opt.plain{cursor:default}
+.tag{display:inline-block;border-radius:4px;padding:0 var(--s2);background:#eef1f5;color:#3e4c59;font-size:12px;line-height:20px}
+.tag.v{background:#fff3d6;color:#8a5b00}
+.tag.w{background:#fde4e4;color:var(--ng)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:var(--s3) var(--s4);height:76px;z-index:6}
+.bar .in{max-width:640px;margin:0 auto}
+.bar .pri{margin-top:0}
+.score{text-align:center;padding:var(--s4) 0}
+.score b{font-size:40px;display:block;line-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:var(--s1);margin-top:var(--s3);justify-content:center}
+.chip{width:32px;height:32px;line-height:32px;text-align:center;border-radius:8px;font-size:13px;font-weight:700}
+.chip.r{background:var(--okbg);color:var(--ok)}.chip.x{background:var(--ngbg);color:var(--ng)}
+.ex{background:#f3f6fa;border-radius:8px;padding:var(--s3);font-size:14px;margin-top:var(--s2);white-space:pre-wrap}
+details summary{cursor:pointer;color:var(--pri);font-size:14px;height:32px;line-height:32px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:var(--s2) var(--s1);border-bottom:1px solid var(--line);text-align:left}
+.rowb{cursor:pointer}.rowb:hover{background:#eef3fb}
+.msg{font-size:14px;color:var(--mut);min-height:24px;margin-top:var(--s2)}
+.src{font-size:12px;color:var(--mut)}
+a{color:var(--pri)}
+input[type=file]{display:none}
+</style></head><body>
+<div id="nav"></div><div id="app"></div>
+<script id="bank" type="application/json">[{"s": 0, "t": "Windows·운영체제", "q": "Windows 11에서 연결된 사운드 장치가 인식되는지와 드라 이버 오류 상태를 확인하는 관리 도구는?", "o": ["장치 관리자", "문자표", "클립보드 기록", "작업 보기"], "a": 1, "e": "장치 관리자는 하드웨어의 인식과 드라이버 상태 확인 등에 이 용한다. 볼륨만 조절하거나 앱을 제거하는 기능과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10219402", "r": "2027-12 예상 16번", "k": "예상", "v": 0, "id": 45}, {"s": 0, "t": "네트워크·인터넷", "q": "LAN에서 여러 컴퓨터의 케이블을 한곳에 모아 연결하는 장 비는?", "o": ["라우터", "리피터", "모뎀", "허브"], "a": 4, "e": "허브는 여러 노드를 연결하는 집선 장비이다. 라우터의 경로 선 택, 리피터의 신호 재생, 모뎀의 변복조와 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215897", "r": "2027-10 예상 5번", "k": "예상", "v": 0, "id": 26}, {"s": 0, "t": "하드웨어", "q": "하나의 저장장치를 여러 논리적인 구역으로 나누는 것은?", "o": ["파일 압축", "파티션 분할", "저수준 포맷", "고수준 포맷"], "a": 2, "e": "파티션은 물리 저장장치의 공간을 논리적인 구역으로 나누는 데 이용한다. 파일 시스템을 만드는 포맷과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215879", "r": "2027-09 예상 11번", "k": "예상", "v": 0, "id": 43}, {"s": 0, "t": "정보 표현·소프트웨어", "q": "2진수 10110110을 16진수로 변환한 값은?", "o": ["A6", "B6", "6B", "D6"], "a": 2, "e": "1011=B, 0110=6 이므로 B6이다. 4비트씩 끊어 16진수 한 자리로 바꾼다.", "src": "자작", "r": "자작", "k": "자작", "v": 0, "id": 297}, {"s": 0, "t": "멀티미디어", "q": "소리 자료의 손실 압축에 널리 사용되는 파일 형식은?", "o": ["BMP", "MIDI", "MP3", "AVI"], "a": 3, "e": "MP3는 소리 자료의 손실 압축 형식이다. MIDI는 연주 명령 정 보이며 AVI, BMP와도 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215897", "r": "2027-10 예상 13번", "k": "예상", "v": 0, "id": 5}, {"s": 0, "t": "정보 보안", "q": "네트워크로 전달되는 패킷을 몰래 수집하여 내용을 엿보는 공격 기법은?", "o": ["백도어 설치", "스푸핑", "서비스 거부 공격", "스니핑"], "a": 4, "e": "스니핑은 통신 중인 패킷을 가로채 분석하는 행위이다. 신원 위 장인 스푸핑, 서비스 거부, 뒷문 설치와 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215861", "r": "2027-08 예상 1번", "k": "예상", "v": 0, "id": 47}, {"s": 0, "t": "AI·신기술", "q": "클라우드 저장소에서 파일을 공유할 때 ‘링크가 있는 사용 자: 보기’로 설정했다. 이 설정에 대한 설명으로 가장 적절 한 것은?", "o": ["링크를 받은 사용자는 파일을 보기만 할 수 있고 수정할 수 없다.", "링크를 받은 사용자는 로그인 여부와 관계없이 파일의 소유자가 된다.", "링크를 만들면 파일이 인터넷 검색 결과에 반드시 공개 된다.", "보기 권한으로 공유해도 링크를 받은 사용자는 파일을 삭제할 수 있다."], "a": 1, "e": "‘보기’ 권한은 파일을 열어 볼 수 있게 하지만 수정 권한까지 부 여하지는 않는다.", "src": "https://www.comcbt.com/xe/c1/10215720", "r": "2027-01 예상 13번", "k": "예상", "v": 0, "id": 272}, {"s": 0, "t": "Windows·운영체제", "q": "Windows 11의 네트워크 설정과 구별되는 장치 관리 작업 은?", "o": ["공유 폴더 접근 권한 확인", "네트워크 프로필 확인", "IP 주소 설정", "장치 관리자에서 하드웨어 오류 상태 확인"], "a": 4, "e": "어댑터의 주소, 공유 등 네트워크 설정과 하드웨어 자원 및 오 류 상태를 다루는 장치 관리 작업을 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215916", "r": "2027-11 예상 1번", "k": "예상", "v": 0, "id": 33}, {"s": 0, "t": "네트워크·인터넷", "q": "PCI Express 기반 SSD에서 저장 장치와 컴퓨터 사이의 통 신에 사용하는 프로토콜은?", "o": ["SATA", "NVMe", "SCSI", "USB"], "a": 2, "e": "NVMe는 PCI Express 기반 저장 장치에서 사용하는 통신 프로 토콜이다.", "src": "https://www.comcbt.com/xe/c1/10215720", "r": "2027-01 예상 16번", "k": "예상", "v": 0, "id": 1}, {"s": 0, "t": "하드웨어", "q": "CPU가 현재 작업을 잠시 중단하고 발생한 사건을 처리한 뒤 복귀하도록 하는 것은?", "o": ["인터럽트", "교착상태", "스풀", "채널"], "a": 1, "e": "인터럽트는 입출력 완료 등 사건에 대응하여 실행 흐름을 전환 하는 기능이다. 교착상태나 인쇄 스풀과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215861", "r": "2027-08 예상 17번", "k": "예상", "v": 0, "id": 64}, {"s": 0, "t": "정보 표현·소프트웨어", "q": "10진수 45를 2진수로 변환한 값은?", "o": ["101001", "101101", "110101", "101110"], "a": 2, "e": "45=32+8+4+1 이므로 2^5, 2^3, 2^2, 2^0 자리가 1이다. 따라서 101101이다.", "src": "자작", "r": "자작", "k": "자작", "v": 0, "id": 298}, {"s": 0, "t": "멀티미디어", "q": "사진 등 정지 영상의 손실 압축 형식으로 널리 쓰이는 것은?", "o": ["AVI", "MIDI", "VGA", "JPEG"], "a": 4, "e": "JPEG는 정지 영상의 손실 압축에 널리 사용된다. AVI는 동영상 컨테이너, MIDI는 연주 정보 형식이며 VGA는 표시 규격과 관계 된다.", "src": "https://www.comcbt.com/xe/c1/10219402", "r": "2027-12 예상 5번", "k": "예상", "v": 0, "id": 21}, {"s": 0, "t": "정보 보안", "q": "SNMP가 주로 수행하는 기능은?", "o": ["네트워크 장치의 관리정보 수집", "패킷의 최적 경로 결정", "IPv4 주소를 MAC 주소로 해석", "웹페이지의 암호화된 전송"], "a": 1, "e": "SNMP는 네트워크 장치의 관리정보 수집, 상태 감시 등에 이용 하는 네트워크 관리 프로토콜이다.", "src": "https://www.comcbt.com/xe/c1/10215861", "r": "2027-08 예상 13번", "k": "예상", "v": 0, "id": 75}, {"s": 0, "t": "Windows·운영체제", "q": "운영체제에 대한 설명으로 옳지 않은 것은?", "o": ["컴파일러와 어셈블러만을 통틀어 부르는 이름이다.", "프로세스 실행을 관리한다.", "컴퓨터 자원을 관리한다.", "기억장치와 입출력을 관리한다."], "a": 1, "e": "컴파일러, 어셈블러는 언어 번역 프로그램이다. 운영체제는 프로 세스, 기억장치, 입출력 등의 자원을 관리한다.", "src": "https://www.comcbt.com/xe/c1/10215897", "r": "2027-10 예상 17번", "k": "예상", "v": 0, "id": 82}, {"s": 0, "t": "네트워크·인터넷", "q": "서로 다른 네트워크 사이에서 IP 패킷이 이동할 경로를 결 정하여 전달하는 장치는?", "o": ["리피터", "라우터", "단순 케이블 커넥터", "허브"], "a": 2, "e": "라우터는 네트워크 계층에서 경로를 선택하고 패킷을 전달한다. 신호 재생이나 단순 공유 매체 기능과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215879", "r": "2027-09 예상 18번", "k": "예상", "v": 0, "id": 61}, {"s": 0, "t": "하드웨어", "q": "다음에 실행할 명령의 주소를 유지하는 CPU 레지스터는?", "o": ["부호기", "명령 레지스터", "프로그램 카운터", "명령 해독기"], "a": 3, "e": "프로그램 카운터는 다음 실행 명령의 위치를 나타낸다. 현재 명 령을 유지하는 명령 레지스터 및 명령을 해석하는 회로와 구별 한다.", "src": "https://www.comcbt.com/xe/c1/10219402", "r": "2027-12 예상 15번", "k": "예상", "v": 0, "id": 44}, {"s": 0, "t": "정보 표현·소프트웨어", "q": "다음 중 운영체제가 아닌 것은?", "o": ["Linux", "Excel 2021", "Windows 11", "UNIX"], "a": 2, "e": "Excel은 스프레드시트 응용프로그램이다. Linux, UNIX, Windows와 같은 운영체제와 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215916", "r": "2027-11 예상 6번", "k": "예상", "v": 0, "id": 69}, {"s": 0, "t": "멀티미디어", "q": "해상도 1024×768, 픽셀당 24비트(트루컬러)인 무압축 이미지의 대략적인 크기는?", "o": ["0.75MB", "2.25MB", "6MB", "18MB"], "a": 2, "e": "1024×768×3바이트=2,359,296바이트로 약 2.25MB이다. 24비트는 3바이트이다.", "src": "자작", "r": "자작", "k": "자작", "v": 0, "id": 299}, {"s": 0, "t": "정보 보안", "q": "원격 컴퓨터에 접속해 명령을 실행할 때, 통신 내용을 암호 화하지 않는 Telnet을 대신해 사용할 프로토콜로 가장 적절 한 것은?", "o": ["FTP", "SSH", "SMTP", "DHCP"], "a": 2, "e": "SSH는 원격 명령 접속과 데이터 전송을 암호화한다. Telnet은 전송 내용을 암호화하지 않아 네트워크에서 노출될 수 있다.", "src": "https://www.comcbt.com/xe/c1/10215751", "r": "2027-02 예상 12번", "k": "예상", "v": 0, "id": 274}, {"s": 0, "t": "Windows·운영체제", "q": "Windows 11에서 일반적인 로컬 파일을 Delete로 삭제했을 때 설정에 따라 임시 보관하는 곳은?", "o": ["휴지통", "작업 관리자", "받은 편지함", "장치 관리자"], "a": 1, "e": "휴지통은 일반적인 로컬 파일 삭제를 되돌리는 데 이용할 수 있 다. Shift+Delete나 네트워크 파일 등 별도 조건에서는 휴지통을 거치지 않을 수 있다.", "src": "https://www.comcbt.com/xe/c1/10215879", "r": "2027-09 예상 20번", "k": "예상", "v": 0, "id": 35}, {"s": 1, "t": "서식·인쇄·기본", "q": "Excel 2021 [페이지 설정]의 [시트] 탭에 포함되지 않는 것 은?", "o": ["반복할 행", "인쇄 영역", "확대, 축소 배율", "눈금선 인쇄"], "a": 3, "e": "확대, 축소 배율은 페이지 탭의 설정이다. 시트 탭의 인쇄 영역, 반복 행, 눈금선과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215879", "r": "2027-09 예상 30번", "k": "예상", "v": 0, "id": 132}, {"s": 1, "t": "함수·수식", "q": "=MOD(17,5)+INT(7.9) 의 결과는?", "o": ["7", "8", "9", "10"], "a": 3, "e": "MOD(17,5)=2, INT(7.9)=7 이므로 합은 9이다. INT는 내림한 정수이다.", "src": "자작", "r": "자작", "k": "자작", "v": 0, "id": 301}, {"s": 1, "t": "데이터 도구", "q": "Excel의 [부분합] 기능과 SUBTOTAL 함수에서 사용할 수 있는 집계 연산으로 보기 어려운 것은?", "o": ["지수", "평균", "곱", "합계"], "a": 1, "e": "SUBTOTAL은 평균, 개수, 최대, 최소, 곱, 분산, 합계 등 지정된 집계 기능을 수행하지만 지수 계산 기능은 제공하지 않는다.", "src": "https://www.comcbt.com/xe/c1/10215751", "r": "2027-02 예상 26번", "k": "예상", "v": 0, "id": 142}, {"s": 1, "t": "차트", "q": "다음 중 Excel 차트에 적용할 수 있는 일반적인 추세선 종 류가 아닌 것은?", "o": ["로그", "다항식", "이동 평균", "누적 평균"], "a": 4, "e": "Excel의 일반 추세선에는 선형, 로그, 다항식, 거듭제곱, 지수, 이동 평균 등이 있다. 누적 평균은 일반 추세선 종류에 포함되 지 않는다.", "src": "https://www.comcbt.com/xe/c1/10215751", "r": "2027-02 예상 39번", "k": "예상", "v": 0, "id": 131}, {"s": 1, "t": "매크로·VBA", "q": "Excel 2021의 매크로에 관한 설명으로 옳지 않은 것은?", "o": ["매크로 이름에 밑줄을 사용할 수 있다.", "이름의 첫 글자는 문자로 시작한다.", "매크로 이름에 공백을 넣을 수 있다.", "기존 단축키와 충돌하는 매크로 바로 가기 키를 지정하 면 사용에 주의해야 한다."], "a": 3, "e": "매크로 이름에는 공백을 사용할 수 없고 첫 글자는 문자여야 한 다. 지정한 바로 가기 키는 통합 문서가 열려 있는 동안 기본 단축키를 대체할 수 있다.", "src": "https://www.comcbt.com/xe/c1/10215861", "r": "2027-08 예상 23번", "k": "예상", "v": 0, "id": 127}, {"s": 1, "t": "서식·인쇄·기본", "q": "Excel 2021에서 지정한 조건에 맞는 셀의 합계를 구하는 함 수는?", "o": ["SUMIF", "ROUND", "VLOOKUP", "OFFSET"], "a": 1, "e": "SUMIF는 조건 범위, 조건, 합계 범위를 이용해 조건에 맞는 값 을 합한다. 반올림, 참조 이동, 검색 함수와 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215897", "r": "2027-10 예상 27번", "k": "예상", "v": 0, "id": 173}, {"s": 1, "t": "함수·수식", "q": "A1:A5에 1, 3, 5, 3, 2가 입력되어 있다. =COUNTIF(A1:A5,\">=3\") 의 결과는?", "o": ["2", "3", "4", "5"], "a": 2, "e": "3 이상인 값은 3, 5, 3으로 세 개이다.", "src": "자작", "r": "자작", "k": "자작", "v": 0, "id": 304}, {"s": 1, "t": "데이터 도구", "q": "Excel 셀에 서울특별시, 마포구처럼 구분 기호가 포함된 문자열이 입력되어 있다. 이를 두 열로 나눌 때 사용할 기 능은?", "o": ["창 고정", "목표값 찾기", "[텍스트 나누기]", "[부분합]"], "a": 3, "e": "[텍스트 나누기]는 구분 기호 또는 고정 너비를 기준으로 한 셀 의 문자열을 여러 열로 분리한다. 목표값 찾기나 부분합은 문자 열 분리 기능이 아니다.", "src": "https://www.comcbt.com/xe/c1/10215751", "r": "2027-02 예상 38번", "k": "예상", "v": 0, "id": 181}, {"s": 1, "t": "차트", "q": "Excel 2021의 꺾은선형 차트에서 계열의 선 색과 표식 모양 을 바꾸는 기능은?", "o": ["차트 종류 변경", "데이터 계열 서식", "데이터 선택", "추세선 추가"], "a": 2, "e": "선택한 데이터 계열의 서식에서 선, 표식의 색과 모양 등을 지 정한다. 원본 범위나 차트 종류 변경과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215879", "r": "2027-09 예상 40번", "k": "예상", "v": 0, "id": 152}, {"s": 1, "t": "매크로·VBA", "q": "Excel 2021의 양식 컨트롤과 ActiveX 컨트롤에 대한 설명으 로 옳지 않은 것은?", "o": ["ActiveX 컨트롤의 이벤트 프로시저를 작성할 수 있다.", "디자인 모드는 양식 컨트롤 전용이며 ActiveX에는 관계 없다.", "양식 컨트롤 단추에 매크로를 지정할 수 있다.", "워크시트에 컨트롤을 배치할 수 있다."], "a": 2, "e": "개발 도구의 삽입에서 두 종류를 사용할 수 있다. ActiveX 컨트 롤은 디자인 모드, 속성, 이벤트 프로시저 등과 관계되며 양식 컨트롤의 매크로 지정과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10219402", "r": "2027-12 예상 27번", "k": "예상", "v": 0, "id": 176}, {"s": 1, "t": "서식·인쇄·기본", "q": "Excel 2021에서 표시 형식이 #,##0.0인 셀에 -0.26을 입 력하면 표시되는 값은?", "o": ["-0.2", "-0.3", "-0.26", "0.3"], "a": 2, "e": "소수 첫째 자리까지 표시하므로 -0.26은 -0.3으로 보인다. 셀에 저장된 원래 값 자체가 -0.3으로 바뀌는 것은 아니다.", "src": "https://www.comcbt.com/xe/c1/10215879", "r": "2027-09 예상 28번", "k": "예상", "v": 0, "id": 98}, {"s": 1, "t": "함수·수식", "q": "=ROUND(1234.5678,-2) 의 결과는?", "o": ["1200", "1230", "1234.57", "1300"], "a": 1, "e": "자릿수가 -2이면 십의 자리 이하를 반올림하여 백 단위로 만든다. 34.5678은 50 미만이므로 1200이다.", "src": "자작", "r": "자작", "k": "자작", "v": 0, "id": 302}, {"s": 1, "t": "데이터 도구", "q": "Excel 2021에서 피벗 테이블의 행, 열, 값, 필터 영역에 필 드를 옮겨 요약 구조를 바꾸는 곳은?", "o": ["통합 문서 구조 보호", "피벗 테이블 필드 목록", "페이지 설정의 여백", "셀의 데이터 유효성 검사"], "a": 2, "e": "피벗 테이블 필드 목록에서 필드를 각 영역으로 배치한다. 빈 셀 표시나 업데이트 시 서식 유지와 같은 피벗 테이블 옵션과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10219402", "r": "2027-12 예상 33번", "k": "예상", "v": 0, "id": 120}, {"s": 1, "t": "차트", "q": "다음 중 Excel 2021에서 일반적인 추세선을 추가할 수 없는 차트는? (단, 모두 기본형이며 누적형, 3차원형이 아니다.)", "o": ["분산형", "도넛형", "세로 막대형", "꺾은선형"], "a": 2, "e": "도넛형에는 추세선을 추가할 수 없다. 분산형, 일반 세로 막대 형, 일반 꺾은선형에는 추세선을 사용할 수 있다. 도넛형을 3차 원이기 때문이라고 설명하는 것은 부정확하며, 차트 종류 자체 의 지원 여부로 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215843", "r": "2027-07 예상 26번", "k": "예상", "v": 0, "id": 128}, {"s": 1, "t": "매크로·VBA", "q": "Excel 2021의 매크로 기록과 실행에 대한 설명으로 옳지 않 은 것은?", "o": ["매크로에 이름을 붙이고 저장할 통합 문서를 지정할 수 있다.", "도형에 매크로를 지정하여 클릭으로 실행할 수 있다.", "새 매크로를 기록할 때에는 반드시 바로 가기 키를 지정 해야 한다.", "[Alt]+[F8]로 매크로 목록을 열어 실행할 수 있다."], "a": 3, "e": "바로 가기 키는 선택 사항이며 지정하지 않아도 매크로를 기록 하고 실행할 수 있다. 매크로 목록이나 도형에 지정한 동작 등 다른 실행 방법도 있다. 다른 기능의 단축키와 겹치지 않는지도 고려해야 한다.", "src": "https://www.comcbt.com/xe/c1/10215824", "r": "2027-06 예상 38번", "k": "예상", "v": 0, "id": 153}, {"s": 1, "t": "서식·인쇄·기본", "q": "셀의 표시 형식이 [일반]일 때 숫자로 입력한 001155가 표 시되는 결과는?", "o": ["입력할 수 없다.", "001155", "1,155.00", "1155"], "a": 4, "e": "일반 형식의 셀에 숫자로 001155를 입력하면 앞의 불필요한 0 은 숫자 값에 보존되지 않아 1155로 표시된다. 식별 코드처럼 선행 0을 유지하려면 텍스트로 입력하거나 사용자 지정 서식을 사용한다.", "src": "https://www.comcbt.com/xe/c1/10215770", "r": "2027-03 예상 31번", "k": "예상", "v": 0, "id": 177}, {"s": 1, "t": "함수·수식", "q": "Excel 2021에서 =SUMPRODUCT({2,3,4},{4,5,6})의 결과 는?", "o": ["47", "24", "36", "135"], "a": 1, "e": "대응 원소의 곱을 합하므로 2×4+3×5+4×6=47이다. 두 배열의 합계끼리 곱하거나 단순 합산하지 않는다.", "src": "https://www.comcbt.com/xe/c1/10215897", "r": "2027-10 예상 21번", "k": "예상", "v": 0, "id": 114}, {"s": 1, "t": "데이터 도구", "q": "Excel 2021에서 통합 문서에 연결된 외부 데이터 쿼리를 다 시 가져오려 한다. 연결된 쿼리와 피벗 테이블 등 새로 고 칠 수 있는 항목을 한 번에 갱신하는 명령은?", "o": ["모두 새로 고침", "중복 제거", "텍스트 나누기", "데이터 유효성 검사"], "a": 1, "e": "‘모두 새로 고침’은 통합 문서의 연결된 외부 데이터 등 새로 고 침 가능한 항목을 함께 갱신한다.", "src": "https://www.comcbt.com/xe/c1/10215720", "r": "2027-01 예상 34번", "k": "예상", "v": 0, "id": 166}, {"s": 1, "t": "차트", "q": "제품별 광고비와 판매량, 시장점유율의 관계를 한 차트에서 비교하려 한다. 각 제품의 광고비를 가로축, 판매량을 세로 축, 시장점유율을 원의 크기로 표시하기에 가장 알맞은 차 트는?", "o": ["영역형 차트", "거품형 차트", "도넛형 차트", "방사형 차트"], "a": 2, "e": "거품형 차트는 x값, y값, 거품 크기라는 세 값으로 각 데이터 점 을 표현한다.", "src": "https://www.comcbt.com/xe/c1/10215720", "r": "2027-01 예상 23번", "k": "예상", "v": 0, "id": 296}, {"s": 1, "t": "서식·인쇄·기본", "q": "Excel에서 숫자 2,134 뒤에 ‘원’을 표시하되 셀 값은 숫자로 유지하려 한다. 다음 중 사용할 사용자 지정 표시 형식은?", "o": ["#,##0", "#,##0\"원\"", "\"원\"#,##0.00%", "0;0;0;@"], "a": 2, "e": "#,##0\"원\"은 숫자를 천 단위 구분 기호와 함께 표시하고 뒤에 원 문자를 붙인다. 표시 형식만 바꾸므로 셀의 실제 값은 숫자 로 유지된다.", "src": "https://www.comcbt.com/xe/c1/10215751", "r": "2027-02 예상 32번", "k": "예상", "v": 0, "id": 280}, {"s": 2, "t": "보고서", "q": "Access 2021에서 정해진 서식으로 자료를 요약하여 인쇄, 출력하기 위한 개체는?", "o": ["폼", "보고서", "쿼리", "매크로"], "a": 2, "e": "보고서는 페이지, 구역, 그룹화와 요약 등을 이용해 인쇄용 출력 물을 구성하는 개체이다.", "src": "https://www.comcbt.com/xe/c1/10215861", "r": "2027-08 예상 46번", "k": "예상", "v": 0, "id": 243}, {"s": 2, "t": "관계형 이론·설계", "q": "제1정규형을 만족하는 릴레이션에서 부분 함수적 종속을 제거하면 도달하는 정규형은?", "o": ["제2정규형", "제3정규형", "BCNF", "제4정규형"], "a": 1, "e": "부분 함수 종속 제거는 제2정규형, 이행 종속 제거는 제3정규형이다.", "src": "자작", "r": "자작", "k": "자작", "v": 0, "id": 308}, {"s": 2, "t": "SQL", "q": "Access의 실행 쿼리와 구별되는 단순 조회 명령은?", "o": ["UPDATE", "INSERT", "DELETE", "SELECT"], "a": 4, "e": "단순 SELECT는 레코드를 조회하며, UPDATE, DELETE, INSERT처럼 원본 레코드를 수정, 삭제, 추가하지 않는다.", "src": "https://www.comcbt.com/xe/c1/10215861", "r": "2027-08 예상 57번", "k": "예상", "v": 0, "id": 265}, {"s": 2, "t": "테이블·필드", "q": "Access 테이블의 필드에 인덱스를 설정하려 할 때, 다음 중 인덱스 설정에 적절하지 않은 데이터 형식은?", "o": ["숫자", "긴 텍스트(Long Text)", "짧은 텍스트(Short Text)", "날짜/시간"], "a": 2, "e": "긴 텍스트 필드는 인덱스를 설정할 수 없다. 숫자, 짧은 텍스트, 날짜/시간 필드는 용도와 설정에 따라 인덱스를 만들 수 있다.", "src": "https://www.comcbt.com/xe/c1/10215751", "r": "2027-02 예상 59번", "k": "예상", "v": 0, "id": 260}, {"s": 2, "t": "폼·컨트롤", "q": "Access 폼에서 Tab 키를 누를 때 특정 컨트롤을 건너뛰도 록 설정하는 속성은?", "o": ["탭 정지=아니요", "탭 정지=예", "잠금=예", "기본값=0"], "a": 1, "e": "탭 정지를 아니요로 설정하면 Tab 키에 의한 포커스 이동에서 제외한다. 컨트롤을 사용 불가로 만들거나 데이터 편집을 잠그 는 속성과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10219402", "r": "2027-12 예상 54번", "k": "예상", "v": 0, "id": 258}, {"s": 2, "t": "VBA·ADO·매크로", "q": "서로 다른 DBMS에 공통 인터페이스로 접근하기 위한 표준 접속 규격은?", "o": ["ADO", "DBA", "ODBC", "DAO"], "a": 3, "e": "ODBC는 데이터베이스 접속용 표준 인터페이스이다. DBA는 데 이터베이스 관리자이며 DAO, ADO는 데이터 접근 개체 기술과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215916", "r": "2027-11 예상 49번", "k": "예상", "v": 0, "id": 246}, {"s": 2, "t": "쿼리", "q": "Access 2021 콤보 상자에서 목록을 공급하는 방식을 [테이 블/쿼리], [값 목록], [필드 목록] 중 선택하는 속성은?", "o": ["[컨트롤 원본]", "[바운드 열]", "[목록 값만 허용]", "[행 원본 유형]"], "a": 4, "e": "행 원본 유형은 목록을 어떤 방식으로 공급할지 지정한다. 행 원본은 실제 테이블, 쿼리, SQL 문, 값 목록 등의 내용이며, 컨 트롤 원본은 선택한 값을 연결할 필드와 관련된다. 바운드 열은 여러 열 중 저장할 값을 결정하는 열이다.", "src": "https://www.comcbt.com/xe/c1/10215843", "r": "2027-07 예상 60번", "k": "예상", "v": 0, "id": 253}, {"s": 2, "t": "보고서", "q": "보고서 전체의 표지 제목을 한 번만 출력하려면 주로 어느 구역에 넣는가?", "o": ["그룹 머리글", "보고서 머리글", "페이지 바닥글", "페이지 머리글"], "a": 2, "e": "보고서 머리글은 보고서 시작에 한 번 출력된다. 페이지 머리글 의 페이지별 반복과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215861", "r": "2027-08 예상 50번", "k": "예상", "v": 0, "id": 255}, {"s": 2, "t": "관계형 이론·설계", "q": "주문 테이블의 고객번호가 고객 테이블의 기본 키를 참조할 때 주문의 고객번호에 해당하는 키는?", "o": ["외래 키", "대체 키", "후보 키", "슈퍼 키"], "a": 1, "e": "다른 테이블의 키를 참조하여 두 자료를 연결하는 필드는 외래 키이다. 참조 무결성 등 관련 제약과 함께 이용한다.", "src": "https://www.comcbt.com/xe/c1/10215897", "r": "2027-10 예상 55번", "k": "예상", "v": 0, "id": 288}, {"s": 2, "t": "SQL", "q": "어떤 테이블에 레코드가 5개 있고 [수량] 필드가 그중 2개 레코드에서 Null이다. SELECT Count(수량) FROM 테이블; 의 결과는?", "o": ["2", "3", "5", "0"], "a": 2, "e": "Count(필드)는 Null이 아닌 값만 센다. 5-2=3이다. Count(*)였다면 5이다.", "src": "자작", "r": "자작", "k": "자작", "v": 0, "id": 305}, {"s": 2, "t": "테이블·필드", "q": "Access 테이블의 점수 필드에 0보다 크고 100보다 작은 값 만 입력되게 하려 한다. 적절한 유효성 검사 규칙은?", "o": ["<>0 And <>100", ">=0 Or <=100", "Between 0 And 100", ">0 And <100"], "a": 4, "e": ">0 And <100은 0보다 크고 100보다 작은 값만 허용한다. Between 0 And 100은 경계값을 포함하므로 조건이 다르며, OR는 범위를 넓힌다.", "src": "https://www.comcbt.com/xe/c1/10215770", "r": "2027-03 예상 51번", "k": "예상", "v": 0, "id": 270}, {"s": 2, "t": "폼·컨트롤", "q": "Access 폼에서 Tab 키를 눌렀을 때 포커스가 이동하는 순 서를 정하려 한다. 사용하는 기능은?", "o": ["필터 기준", "정렬 및 그룹화", "관계 편집", "탭 순서"], "a": 4, "e": "탭 순서는 폼에서 Tab 키를 눌렀을 때 컨트롤 사이로 이동하는 순서를 정한다. 보고서 정렬이나 필터 기준 설정과는 다르다.", "src": "https://www.comcbt.com/xe/c1/10215770", "r": "2027-03 예상 56번", "k": "예상", "v": 0, "id": 214}, {"s": 2, "t": "VBA·ADO·매크로", "q": "Access 매크로 동작의 설명으로 옳지 않은 것은?", "o": ["RunSQL: 실행 쿼리 등의 SQL 실행", "CopyObject: 개체 복사", "Requery: 원본을 다시 조회", "OpenReport: 어떤 설정에서도 보고서를 인쇄할 수 없음"], "a": 4, "e": "OpenReport는 보기 설정에 따라 보고서를 열거나 인쇄에 이용 할 수 있다. 인쇄가 불가능한 동작이라고 단정하지 않는다.", "src": "https://www.comcbt.com/xe/c1/10215916", "r": "2027-11 예상 44번", "k": "예상", "v": 0, "id": 256}, {"s": 2, "t": "쿼리", "q": "Access 2021의 쿼리에서 조인에 관한 설명으로 옳지 않은 것은?", "o": ["조인할 테이블의 전체 필드 수가 같을 필요는 없다.", "두 테이블의 관련 자료를 연결할 수 있다.", "대응 필드는 호환되는 형식인지 확인한다.", "관계 창에 미리 저장한 관계가 없으면 어떤 조인도 할 수 없다."], "a": 4, "e": "미리 관계를 저장하지 않았어도 쿼리에서 호환되는 필드로 조인 을 정의할 수 있다. 조인 조건에 따라 결과가 달라지므로 모든 조인이 카티션 곱의 레코드 수를 갖는 것은 아니다.", "src": "https://www.comcbt.com/xe/c1/10215861", "r": "2027-08 예상 48번", "k": "예상", "v": 0, "id": 263}, {"s": 2, "t": "보고서", "q": "Access 2021 주소 레이블 보고서를 만들 때 직접적인 설정 항목과 가장 거리가 먼 것은?", "o": ["레이블 크기", "글꼴 모양", "차트 범례", "사용할 필드"], "a": 3, "e": "레이블 크기, 글꼴, 출력 필드 등을 지정한다. 차트 계열의 범례 설정은 주소 레이블 작성의 직접적인 항목과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10219402", "r": "2027-12 예상 50번", "k": "예상", "v": 0, "id": 223}, {"s": 2, "t": "관계형 이론·설계", "q": "기본적인 E-R 표기에서 도형과 의미의 연결로 옳지 않은 것은?", "o": ["사각형-개체", "연결선-개체와 속성 또는 관계의 연결", "마름모-관계", "타원-개체"], "a": 4, "e": "일반적인 E-R 도식에서 개체는 사각형, 속성은 타원, 관계는 마 름모로 표현한다. 타원을 개체라고 설명하지 않는다.", "src": "https://www.comcbt.com/xe/c1/10215916", "r": "2027-11 예상 60번", "k": "예상", "v": 0, "id": 292}, {"s": 2, "t": "SQL", "q": "SQL의 CREATE TABLE 문이 속하는 언어 분류는?", "o": ["데이터 정의어(DDL)", "데이터 조작어(DML)", "데이터 제어어(DCL)", "질의 결과어(QRL)"], "a": 1, "e": "CREATE TABLE은 테이블 구조를 정의하는 데이터 정의어(DDL) 이다. SELECT, UPDATE, INSERT, DELETE는 데이터 조작어이 고 GRANT, REVOKE 등은 데이터 제어어이다.", "src": "https://www.comcbt.com/xe/c1/10215770", "r": "2027-03 예상 53번", "k": "예상", "v": 0, "id": 267}, {"s": 2, "t": "테이블·필드", "q": "Access 2021에서 [필드 크기]가 [정수]인 숫자 필드에 2~6만 입력되도록 하려 한다. 필드의 [유효성 검사 규칙]으 로 옳은 것은? (단, 양 끝 값을 포함한다.)", "o": ["<=2 And >=6", ">2 Or <6", "<2 Or >6", ">=2 And <=6"], "a": 4, "e": "두 경계를 모두 만족해야 하므로 2 이상과 6 이하를 AND로 연 결한다. 필드의 유효성 검사 규칙에서는 같은 필드에 대한 비교 에서 필드명을 생략한 조건을 사용할 수 있다. 일반 SQL WHERE 절의 작성 방식과 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215806", "r": "2027-05 예상 55번", "k": "예상", "v": 0, "id": 250}, {"s": 2, "t": "폼·컨트롤", "q": "Access 콤보 상자에서 목록에 없는 값을 사용자가 입력하 지 못하게 하려 한다. 다음 중 설정할 속성은?", "o": ["자동 확장", "[목록 값만 허용]", "컨트롤 원본", "기본값"], "a": 2, "e": "[목록 값만 허용]을 예로 설정하면 사용자는 콤보 상자 목록에 없는 값을 입력할 수 없다. 아니요로 두면 목록 밖의 값도 허용 될 수 있다.", "src": "https://www.comcbt.com/xe/c1/10215751", "r": "2027-02 예상 53번", "k": "예상", "v": 0, "id": 264}, {"s": 2, "t": "VBA·ADO·매크로", "q": "ADO의 Connection 개체에 대한 설명으로 옳지 않은 것은?", "o": ["ConnectionString 속성 자체가 SQL을 실행하는 메서드 이다.", "Open 메서드로 연결을 연다.", "데이터 원본과의 연결을 나타낸다.", "적절한 개체 인스턴스를 만들어 사용할 수 있다."], "a": 1, "e": "ConnectionString은 연결에 필요한 문자열 정보이다. 쿼리를 실 행하는 동작 자체와 구별한다.", "src": "https://www.comcbt.com/xe/c1/10215861", "r": "2027-08 예상 59번", "k": "예상", "v": 0, "id": 275}]</script>
+<script>
+const BANK=JSON.parse(document.getElementById('bank').textContent);
+const SUBJ=['컴퓨터 일반','스프레드시트','데이터베이스'];
+const KEY='komhwal1_v1';
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let DB=load();
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&Array.isArray(d.sessions)&&d.stat)return d}catch(e){}return {sessions:[],stat:{},cur:null}}
+function save(){localStorage.setItem(KEY,JSON.stringify(DB))}
+function sh(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const byId=Object.fromEntries(BANK.map(q=>[q.id,q]));
+if(DB.cur&&!DB.cur.ids.every(id=>byId[id])){DB.cur=null}
+let cfg={subj:-1,topic:'',n:10,ai:false};
+const inScope=(q,c)=>!q.x||c.ai;
+const poolOf=c=>BANK.filter(q=>(c.subj<0||q.s===c.subj)&&(!c.topic||q.t===c.topic)&&inScope(q,c));
+let view='home',openSid=null;
+function topicsOf(s){const m={};BANK.filter(q=>(s<0||q.s===s)&&inScope(q,cfg)).forEach(q=>m[q.t]=(m[q.t]||0)+1);return m}
+function draw(f,n,wrongFirst){
+  const un=[],wr=[],ok=[];
+  BANK.filter(f).forEach(q=>{const s=DB.stat[q.id];(!s?un:s.last===0?wr:ok).push(q)});
+  sh(un);sh(wr);sh(ok);
+  return sh((wrongFirst?wr.concat(un,ok):un.concat(wr,ok)).slice(0,n));
+}
+function weakTopics(){
+  const m={};
+  for(const id in DB.stat){const q=byId[id];if(!q)continue;const s=DB.stat[id];const o=m[q.t]||(m[q.t]={n:0,w:0});o.n+=s.n;o.w+=s.w}
+  return Object.entries(m).filter(([t,o])=>o.w>0).map(([t,o])=>({t,n:o.n,w:o.w,r:o.w/o.n})).sort((a,b)=>b.r-a.r||b.w-a.w);
+}
+function start(c){
+  if(DB.cur&&view!=='exam'&&!confirm('풀던 시험이 있습니다. 버리고 새로 시작할까요?'))return;
+  let qs;
+  if(c.weak){const wt=weakTopics().slice(0,2).map(x=>x.t);if(!wt.length)return;qs=draw(q=>wt.includes(q.t)&&inScope(q,c),c.n,true)}
+  else qs=draw(q=>poolOf(c).includes(q),c.n,false);
+  if(!qs.length){alert('이 범위에는 문제가 없습니다.');return}
+  DB.cur={cfg:c,ids:qs.map(q=>q.id),ans:{},t0:Date.now()};save();view='exam';render();window.scrollTo(0,0);
+}
+function pick(qid,i){
+  if(!DB.cur||view!=='exam')return;
+  DB.cur.ans[qid]=i;save();
+  document.querySelectorAll('[data-q="'+qid+'"] .opt').forEach(b=>b.classList.toggle('sel1',+b.dataset.i===i));
+  updBar();
+}
+function updBar(){const b=$('#sub');if(!b)return;const n=Object.keys(DB.cur.ans).length;b.textContent='제출 ('+n+'/'+DB.cur.ids.length+')'}
+function submit(){
+  const c=DB.cur;if(!c)return;
+  const un=c.ids.length-Object.keys(c.ans).length;
+  if(un>0&&!confirm('풀지 않은 문제 '+un+'개는 오답 처리됩니다. 제출할까요?'))return;
+  let score=0;const ts=Date.now();
+  c.ids.forEach(id=>{const q=byId[id];const ok=c.ans[id]===q.a;if(ok)score++;
+    const s=DB.stat[id]||(DB.stat[id]={n:0,w:0,last:1,t:0});s.n++;if(!ok)s.w++;s.last=ok?1:0;s.t=ts});
+  const ses={id:ts,ts,cfg:c.cfg,ids:c.ids,ans:c.ans,score,total:c.ids.length,sec:Math.round((ts-c.t0)/1000)};
+  DB.sessions.unshift(ses);DB.cur=null;save();openSid=ses.id;view='result';render();window.scrollTo(0,0);
+}
+function cfgName(c){return c.weak?'약한 주제 집중':(c.subj<0?'전체 과목':SUBJ[c.subj])+(c.topic?' · '+c.topic:'')}
+function fmt(ts){const d=new Date(ts),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}
+function badges(q){return '<span class="tag">'+esc(SUBJ[q.s])+'</span><span class="tag">'+esc(q.t)+'</span><span class="tag">'+esc(q.k)+'</span>'+(q.v?'<span class="tag v">검증필요</span>':'')}
+function srcLine(q){return '<div class="src">'+esc(q.r)+(q.src.startsWith('http')?' · <a href="'+esc(q.src)+'" target="_blank" rel="noopener">출처</a>':'')+'</div>'}
+function qCard(q,no,mode,mine){
+  let h='<div class="q" data-q="'+q.id+'"><div class="qh"><b>'+no+'.</b>'+badges(q)+(mode==='res'&&mine!==q.a?'<span class="tag w">오답</span>':'')+(q.x?'<span class="tag v">범위밖(2027)</span>':'')+'</div><p class="qt">'+esc(q.q)+'</p>';
+  q.o.forEach((o,i)=>{const n=i+1;let cl='opt';
+    if(mode==='exam'){if(DB.cur.ans[q.id]===n)cl+=' sel1'}
+    else{cl+=' plain';if(n===q.a)cl+=' right';else if(n===mine)cl+=' wrong'}
+    h+='<button type="button" class="'+cl+'" data-i="'+n+'">'+n+'. '+esc(o)+'</button>'});
+  if(mode!=='exam'){
+    const ex='<div class="ex">정답 '+q.a+'번'+(mode==='note'?'':mine&&mine!==q.a?' · 내 답 '+mine+'번':mine?'':' · 미응답')+'\n'+esc(q.e||'해설 없음')+'</div>'+srcLine(q);
+    h+=(mode==='res'&&mine===q.a)?'<details><summary>해설 보기</summary>'+ex+'</details>':ex;
+  }
+  return h+'</div>';
+}
+function renderNav(){
+  const t=[['home','시험'],['notes','오답노트'],['hist','기록'],['data','데이터']];
+  const act=view==='exam'?'home':view==='result'?'hist':view;
+  $('#nav').innerHTML=t.map(([k,n])=>'<button type="button" data-v="'+k+'" class="'+(act===k?'on':'')+'">'+n+'</button>').join('');
+}
+function render(){
+  renderNav();const A=$('#app');
+  if(view==='home'){
+    const tp=topicsOf(cfg.subj),wk=weakTopics();
+    A.innerHTML='<h1>컴활1급 필기 모의고사 <small style="font-size:12px;color:var(--mut)">v0.1.0</small></h1><p class="desc">2027 출제기준 예상문제 중심이라 12/24 시험 범위와 다를 수 있습니다.</p>'+
+    '<div class="card"><div class="lbl">과목</div><div class="seg" id="sg">'+[[-1,'전체'],[0,'컴퓨터 일반'],[1,'스프레드시트'],[2,'데이터베이스']].map(([v,n])=>'<button type="button" data-s="'+v+'" class="'+(cfg.subj===v?'on':'')+'">'+n+'</button>').join('')+'</div>'+
+    '<div class="lbl">주제</div><select class="sel" id="tp"'+(cfg.subj<0?' disabled':'')+'><option value="">'+(cfg.subj<0?'과목을 고르면 선택할 수 있어요':'전체 주제')+'</option>'+(cfg.subj<0?'':Object.entries(tp).map(([t,n])=>'<option value="'+esc(t)+'"'+(cfg.topic===t?' selected':'')+'>'+esc(t)+' ('+n+')</option>').join(''))+'</select>'+
+    '<div class="lbl">문항 수 (이 범위 '+poolOf(cfg).length+'개)</div><div class="seg" id="sn">'+[10,20].map(n=>'<button type="button" data-n="'+n+'" class="'+(cfg.n===n?'on':'')+'">'+n+'문항</button>').join('')+'</div><label class="lbl" style="display:flex;gap:8px;align-items:center;margin-top:12px"><input type="checkbox" id="ai"'+(cfg.ai?' checked':'')+'> 범위밖(2027 AI) 문제도 포함</label></div>'+
+    '<button type="button" class="pri" id="go">시험 시작</button>'+
+    '<button type="button" class="link" id="wk"'+(wk.length?'':' disabled')+'>'+(wk.length?'약한 주제 집중 시험 ('+wk.slice(0,2).map(x=>esc(x.t)).join(', ')+')':'약한 주제 집중 시험 (오답이 쌓이면 사용)')+'</button>';
+  }else if(view==='exam'){
+    const c=DB.cur;
+    if(!c){view='home';return render()}
+    A.innerHTML='<h1>'+esc(cfgName(c.cfg))+'</h1><p class="desc">보기를 누르면 답이 선택됩니다. 다 풀고 아래에서 제출하세요.</p>'+c.ids.map((id,i)=>qCard(byId[id],i+1,'exam')).join('')+
+    '<div class="bar"><div class="in"><button type="button" class="pri" id="sub"></button></div></div>';updBar();
+  }else if(view==='result'){
+    const s=DB.sessions.find(x=>x.id===openSid);
+    if(!s){view='hist';return render()}
+    const pct=Math.round(s.score/s.total*100);
+    A.innerHTML='<div class="card score"><span class="desc">'+esc(cfgName(s.cfg))+' · '+fmt(s.ts)+'</span><b style="color:'+(pct>=60?'var(--ok)':'var(--ng)')+'">'+s.score+' / '+s.total+'</b><span class="desc">'+pct+'점 · 합격선 60점 · 오답은 오답노트에 저장됨</span><div class="chips">'+s.ids.map((id,i)=>'<span class="chip '+(s.ans[id]===byId[id].a?'r':'x')+'">'+(i+1)+'</span>').join('')+'</div></div>'+
+    s.ids.filter(id=>byId[id]).map((id,i)=>qCard(byId[id],i+1,'res',s.ans[id])).join('')+
+    '<div class="bar"><div class="in"><button type="button" class="pri" id="again">같은 설정으로 다시 보기</button></div></div>';
+  }else if(view==='notes'){
+    const wr=Object.entries(DB.stat).filter(([id,s])=>s.last===0&&byId[id]).sort((a,b)=>b[1].t-a[1].t);
+    const wk=weakTopics();
+    A.innerHTML='<h1>오답노트</h1><p class="desc">마지막에 틀린 문제입니다. 다시 맞히면 목록에서 빠집니다.</p>'+
+    (wk.length?'<div class="card"><div class="lbl" style="margin-top:0">약한 주제 (오답률 순)</div>'+wk.map(x=>'<span class="tag w">'+esc(x.t)+' '+x.w+'/'+x.n+'</span> ').join('')+'</div>':'')+
+    (wr.length?wr.map(([id,s],i)=>qCard(byId[id],i+1,'note',0)).join(''):'<div class="card">아직 틀린 문제가 없습니다.</div>')+
+    '<div class="bar"><div class="in"><button type="button" class="pri" id="wk2"'+(wk.length?'':' disabled')+'>약한 주제 집중 시험</button></div></div>';
+  }else if(view==='hist'){
+    A.innerHTML='<h1>시험 기록</h1><p class="desc">줄을 누르면 그 시험의 결과를 다시 볼 수 있습니다.</p>'+
+    (DB.sessions.length?'<div class="card"><table><tr><th>일시</th><th>범위</th><th>점수</th></tr>'+DB.sessions.map(s=>'<tr class="rowb" data-sid="'+s.id+'"><td>'+fmt(s.ts)+'</td><td>'+esc(cfgName(s.cfg))+'</td><td><b>'+s.score+'/'+s.total+'</b></td></tr>').join('')+'</table></div>':'<div class="card">아직 본 시험이 없습니다.</div>');
+  }else if(view==='data'){
+    A.innerHTML='<h1>데이터</h1><p class="desc">기록과 오답은 이 브라우저에 저장됩니다. 파일로 백업하세요.</p>'+
+    '<div class="card">저장된 시험 '+DB.sessions.length+'회 · 푼 문제 '+Object.keys(DB.stat).length+'개 / 문제은행 '+BANK.length+'개</div>'+
+    '<button type="button" class="pri" id="exp">내보내기 (파일 저장)</button>'+
+    '<label class="link" for="imp" style="line-height:40px">가져오기 (파일 선택)</label><input type="file" id="imp" accept=".json,application/json"><div class="msg" id="msg"></div>';
+  }
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,tr,label');if(!t)return;
+  if(t.closest('#nav')){const v=t.dataset.v;if(view==='exam'&&v!=='home'&&!confirm('시험을 멈추고 나갈까요? 진행 중인 시험은 이어서 풀 수 있습니다.'))return;if(v==='home'&&DB.cur&&view!=='exam'){view='exam'}else view=v;render();window.scrollTo(0,0);return}
+  if(t.classList.contains('opt')&&view==='exam'){pick(+t.closest('.q').dataset.q,+t.dataset.i);return}
+  if(t.closest('#sg')){cfg.subj=+t.dataset.s;cfg.topic='';render();return}
+  if(t.closest('#sn')){cfg.n=+t.dataset.n;render();return}
+  if(t.id==='go')return start({subj:cfg.subj,topic:cfg.topic,n:cfg.n,ai:cfg.ai});
+  if(t.id==='wk'||t.id==='wk2')return start({weak:1,n:cfg.n,ai:cfg.ai});
+  if(t.id==='sub')return submit();
+  if(t.id==='again'){const s=DB.sessions.find(x=>x.id===openSid);return start(Object.assign({},s.cfg))}
+  if(t.dataset&&t.dataset.sid){openSid=+t.dataset.sid;view='result';render();window.scrollTo(0,0);return}
+  if(t.id==='exp'){
+    const blob=new Blob([JSON.stringify({app:'komhwal1',ver:1,sessions:DB.sessions,stat:DB.stat},null,1)],{type:'application/json'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);const d=new Date();a.download='컴활1급-기록-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.json';document.body.appendChild(a);a.click();a.remove();
+    $('#msg').textContent='파일로 저장했습니다. 저장 폴더를 확인하세요.';
+  }
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='tp'){cfg.topic=e.target.value;render();return}
+  if(e.target.id==='ai'){cfg.ai=e.target.checked;render();return}
+  if(e.target.id==='imp'){
+    const f=e.target.files[0];if(!f)return;const r=new FileReader();
+    r.onload=()=>{try{
+      const d=JSON.parse(r.result);if(!Array.isArray(d.sessions)||typeof d.stat!=='object')throw 0;
+      const have=new Set(DB.sessions.map(s=>s.id));let add=0;
+      d.sessions.forEach(s=>{if(!have.has(s.id)){DB.sessions.push(s);add++}});
+      DB.sessions.sort((a,b)=>b.ts-a.ts);
+      for(const id in d.stat){const o=DB.stat[id],n=d.stat[id];if(!o||n.t>o.t)DB.stat[id]=n}
+      save();render();$('#msg').textContent='가져왔습니다. 새 시험 기록 '+add+'건.';
+    }catch(x){$('#msg').textContent='올바른 기록 파일이 아닙니다.'}};
+    r.readAsText(f);
+  }
+});
+if(DB.cur)view='exam';
+render();
+</script></body></html>
